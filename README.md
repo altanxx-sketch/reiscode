@@ -58,3 +58,16 @@ Aktif komut adları ayrılmış sözcüklerdir; değişken adı olarak kullanıl
 Python f-string ifadelerinin içindeki Reisçe komutların çevirisi desteklenmez.
 Eski v0.1 biçimindeki `eğer ... ise:` sözdizimi bu sürümde desteklenmez; `eğer ...:` kullanın.
 Eski README'deki deneysel, çakışan komutlar aktif sözlüğe eklenmemiştir.
+
+## Bozkır Edition (v0.3.0)
+
+Kırşehir ağzından esinlenen özgün parodi mesajları varsayılan olarak konsolda ve hata bildirimlerinde kullanılır. Teknik hata ayrıntıları korunur. Mesajlar komut söz dizimini değiştirmez.
+
+```sh
+python reiscode.py --mode kirsehir shell
+python reiscode.py --mode reis shell
+python reiscode.py --mode plain shell
+python reiscode.py --debug check examples/merhaba.reis
+```
+
+Mesaj havuzu: [messages.py](reiscore/messages.py). `translate` çıktısı ve başarılı `run` işleminin program çıktısı ek mesajlarla değiştirilmez.
