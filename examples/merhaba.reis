@@ -1,0 +1,7 @@
+tarif_et selam(isim):
+    yani isim == "reis":
+        söyle_yav("Hoş geldin büyük reis!")
+    olmadı:
+        yaz("Merhaba", isim)
+
+selam("reis")

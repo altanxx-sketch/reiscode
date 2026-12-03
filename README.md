@@ -1,96 +1,60 @@
-REIS_FUN_KEYWORDS = {
-    # ─────── KLASİKLER (önceki versiyon) ───────
-    "yani": "if", "yn": "if", "y": "if",
-    "he_olmadıysa": "elif", "ho": "elif",
-    "olmadı": "else", "om": "else", "n": "else",
-    "döne_döne": "for", "dd": "for",
-    "dön_dur": "while", "dr": "while",
-    "kes_kardeşim": "break", "ks": "break",
-    "devam_reis": "continue", "drs": "continue",
-    "boşver_gitsin": "pass", "bv": "pass",
+# ReisCode 🔥
 
-    # ─────── YENİ EFSANE EKLEMELER V2 ───────
-    "lan_dur": "break",
-    "hadi_koçum": "continue",
-    "çay_molası_ver": "pass",
-    "dur_bi_dakika": "pass",
-    "hadi_orospu_cocugu": "pass",
+Türkçe düşün, Reisçe yaz, Python çalıştırsın.
 
-    "ne_diyon_lan": "print",
-    "söyle_len": "print",
-    "bağır_çağır": "print",
-    "sy": "print", "p": "print",
+ReisCode, Python sözdizimini Türkçe ve mizahi komutlarla birleştiren deneysel bir hobi projesidir. Python komutları, operatörler ve kütüphaneler kullanılabilir.
 
-    "abi_noluyo": "input",
-    "söyle_bakalım": "input",
-    "kk": "input", "i": "input",
+## Kullanım
 
-    "şunu_bi_dene": "try",
-    "hadi_şunu_dene": "try",
-    "db": "try", "t": "try",
+Python 3.10 veya üzeri gerekir. Çalıştırmak için harici bağımlılık gerekmez.
 
-    "yakala_kardeş": "except",
-    "tut_tut": "except",
-    "yy": "except", "e": "except",
+```sh
+python reiscode.py run examples/merhaba.reis
+python reiscode.py translate examples/merhaba.reis
+python reiscode.py check examples/merhaba.reis
+python reiscode.py shell
+python reiscode.py --version
+```
 
-    "patlat_gitsin": "raise",
-    "fırlat_şunu": "raise",
+İsteğe bağlı kurulum: `python -m pip install .`. Ardından `reiscode --help` kullanılabilir.
 
-    "ulan_bu_ne": "type",
-    "bu_ne_ulan": "type",
+## Örnek
 
-    "kac_tane_var": "len",
-    "say_bakam": "len",
-    "l": "len",
+```python
+tarif_et hesapla(a, b):
+    geri_ver a + b
 
-    "sıraya_diz": "sorted",
-    "karıştır_şunu": "random.shuffle",
-    "rastgele_bi_tane": "random.choice",
-    "şansını_dene": "random.choice",
+sonuc = hesapla(10, 20)
+söyle_yav(sonuc)
+```
 
-    "şu_an_kaç": "datetime.now",,
-    "saat_kac_len": "datetime.now",
+Çıktı: `30`
 
-    "uyu_gari": "time.sleep",
-    "biraz_kafa_dinle": "time.sleep",
-    "ub": "time.sleep",
+| Reisçe | Python |
+|---|---|
+| eğer / yani | if |
+| değilse / olmadı | else |
+| tanım / tarif_et | def |
+| yaz / söyle_yav | print |
+| dön / geri_ver | return |
 
-    "dosyayı_aç_len": "open",
-    "kapa_şunu": "close",
+Tam aktif komut listesi: [keywords.py](reiscore/keywords.py).
 
-    "torbaya_ekle": "append",
-    "çöpe_at": "pop",
-    "sil_şunu": "remove",
+## Mimari
 
-    "hepsini_yazdır": "pprint",
-    "göster_şunu": "pprint",
+- `reiscore/translator.py`: sözcüksel çeviri
+- `reiscore/keywords.py`: komut sözlüğü
+- `reiscore/runtime.py`: çalıştırma ortamı
+- `reiscore/errors.py`: hata bildirimi
+- `reiscore/cli.py`: terminal ve konsol
+- `tests/`: birim testleri
 
-    "çıkış_yap": "exit()",
-    "ben_kactım": "exit()",
-    "görüşürüz_len": "quit()",
+Test komutu: `python -m unittest discover -s tests -v`.
 
-    "siktir_git": "return",
-    "defol_git": "return",
-    "gv": "return", "r": "return",
+## Sınırlar ve güvenlik
 
-    "allah_kahretsin": "assert False",
-    "bu_imkansız": "assert False",
-
-    "tamamdır_reis": "True",
-    "yok_artık": "False",
-
-    "boş_ver": "None",
-    "yok_bi_şey": "None",
-    "boş_be": "None",
-    "hç": "None",
-
-    "hadi_bismillah": "if __name__ == '__main__':",
-    "başlat_şunu": "if __name__ == '__main__':",
-
-    # Ultra kısa seri
-    "v": "or",
-    "a": "and",
-    "n": "not",
-    "d": "def",
-    "tf": "def",
-}
+ReisCode bir sandbox değildir. Sadece güvenilen dosyaları çalıştırın. `translate` ve `check` kodu çalıştırmaz.
+Aktif komut adları ayrılmış sözcüklerdir; değişken adı olarak kullanılmamalıdır.
+Python f-string ifadelerinin içindeki Reisçe komutların çevirisi desteklenmez.
+Eski v0.1 biçimindeki `eğer ... ise:` sözdizimi bu sürümde desteklenmez; `eğer ...:` kullanın.
+Eski README'deki deneysel, çakışan komutlar aktif sözlüğe eklenmemiştir.
